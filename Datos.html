@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Registro - Koyo</title>
+  <style>
+    /* Estilos base */
+    :root{font-family: Arial, Helvetica, sans-serif;color:#222}
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f4f7fb;margin:0}
+    .card{background:#fff;padding:24px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.08);width:450px}
+    h1{font-size:20px;margin:0 0 12px}
+    p.small{font-size:13px;color:#666;margin:0 0 14px}
+    label{display:block;font-size:13px;margin:10px 0 6px}
+    input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:10px;border:1px solid #d9dde6;border-radius:6px;box-sizing:border-box}
+    textarea{min-height:80px;resize:vertical}
+    .btn{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:8px;background:#2b6ef6;color:#fff;text-decoration:none;border:none;cursor:pointer}
+    .link-btn{display:inline-block;text-decoration:none;padding:10px 14px;border-radius:8px;background:transparent;border:1px solid #2b6ef6;color:#2b6ef6}
+    .row{display:flex;gap:8px}
+    .error{color:#b00020;font-size:13px;margin-top:6px}
+    .foot{font-size:12px;color:#666;margin-top:12px}
+    
+    /* Nuevos estilos para el módulo de foto */
+    .photo-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 2px dashed #d9dde6;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .photo-preview {
+      width: 400px;
+      height: 300px;
+      margin: 15px auto;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8f9fa;
+      border: 1px solid #eaecef;
+    }
+    
+    .photo-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    .photo-preview p {
+      color: #888;
+      font-size: 14px;
+    }
+    
+    .file-input {
+      display: none;
+    }
+    
+    .upload-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #2b6ef6;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+    
+    .upload-btn:hover {
+      background: #1a5bd5;
+    }
+    
+    .photo-info {
+      font-size: 12px;
+      color: #666;
+      margin-top: 10px;
+    }
+    
+    /* Estilos para la sección de juegos */
+    .games-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #eaecef;
+      border-radius: 8px;
+      background-color: #f8f9fa;
+    }
+    
+    .games-section h3 {
+      margin: 0 0 15px;
+      font-size: 16px;
+      color: #2b6ef6;
+    }
+    
+    .opinion-counter {
+      font-size: 12px;
+      text-align: right;
+      color: #666;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Crear cuenta</h1>
+    <p class="small">Regístrate para acceder a nuestra plataforma. (Koyo)</p>
+
+    <!-- Módulo de subida de foto -->
+    <div class="photo-section">
+      <h3 style="margin: 0 0 10px;">Foto de perfil</h3>
+      <p class="small" style="margin: 0 0 15px;">Sube una foto que se ajustará automáticamente a 400px</p>
+      
+      <div class="photo-preview" id="photoPreview">
+        <p>Vista previa de tu foto</p>
+      </div>
+      
+      <input type="file" id="photoUpload" class="file-input" accept="image/*">
+      <label for="photoUpload" class="upload-btn">Seleccionar foto</label>
+      
+      <p class="photo-info">La imagen se redimensionará automáticamente a 400px de ancho.</p>
+    </div>
+    
+    <!-- Nueva sección: Juegos y opiniones -->
+    <div class="games-section">
+      <h3>Juegos favoritos y opiniones</h3>
+      
+      <label for="favorite-game">Selecciona tu juego en línea favorito:</label>
+      <select id="favorite-game" name="favorite-game">
+        <option value="">-- Selecciona un juego --</option>
+        <option value="fortnite">Fortnite</option>
+        <option value="lol">League of Legends</option>
+        <option value="cod">Call of Duty: Warzone</option>
+        <option value="minecraft">Minecraft</option>
+        <option value="valorant">Valorant</option>
+        <option value="amongus">Among Us</option>
+        <option value="csgo">Counter-Strike: Global Offensive</option>
+        <option value="fifa">FIFA 23</option>
+        <option value="rocketleague">Rocket League</option>
+        <option value="genshin">Genshin Impact</option>
+        <option value="dota2">Dota 2</option>
+        <option value="overwatch">Overwatch 2</option>
+        <option value="apex">Apex Legends</option>
+        <option value="pubg">PUBG: Battlegrounds</option>
+        <option value="wow">World of Warcraft</option>
+      </select>
+      
+      <label for="game-opinion" style="margin-top: 15px;">Tu opinión sobre este juego (opcional):</label>
+      <textarea id="game-opinion" name="game-opinion" placeholder="¿Qué es lo que más te gusta de este juego? ¿Recomendarías este juego a otros jugadores?"></textarea>
+      <div class="opinion-counter" id="opinion-counter">0/200 caracteres</div>
+    </div>
+
+    <!-- Formulario de registro validacion de datos -->
+    <form id="form-registro" style="margin-top:12px" onsubmit="return handleSubmit(event)">
+      <label for="username">Nombre de usuario</label>
+      <input id="username" name="username" type="text" required minlength="3" maxlength="10" placeholder="ej. juan123">
+
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" required placeholder="tucorreo@ejemplo.com">
+
+      <label for="password">Contraseña</label>
+      <input id="password" name="password" type="password" required minlength="6" placeholder="mín. 6 caracteres">
+
+      <label for="confirm">Confirmar contraseña</label>
+      <input id="confirm" name="confirm" type="password" required placeholder="repite la contraseña">
+
+    <fieldset>
+<legend>Sexo:</legend>
+<label><input type="radio" name="sexo"
+value="masculino"> Masculino</label>
+<label><input type="radio" name="sexo"
+value="femenino"> Femenino</label>
+<label><input type="radio" name="sexo"
+value="otro"> Otro</label>
+</fieldset>
+
+      <label style="margin-top:8px"><input id="adult" name="adult" type="checkbox" required> Soy mayor de 18 años</label>
+      <label><input id="terms" name="terms" type="checkbox" required> Acepto los <a href="file:///D:/workspace/Terminos.html" target="_blank">términos y condiciones</a></label>
+
+      <div id="error" class="error" aria-live="polite"></div>
+
+      <div class="row">
+        <button class="btn" type="submit">Crear cuenta</button>
+      </div>
+
+      <div class="foot">¿Ya tienes cuenta? <a href="#login">Inicia sesión</a></div>
+    </form>
+  </div>
+
+  <script>
+    // Validaciones simples en el frontend (solo demo). En producción validar siempre en el servidor.
+    function handleSubmit(e){
+      e.preventDefault();
+      const errorEl = document.getElementById('error');
+      errorEl.textContent = '';
+
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+      const adult = document.getElementById('adult').checked;
+      const terms = document.getElementById('terms').checked;
+      const favoriteGame = document.getElementById('favorite-game').value;
+      const gameOpinion = document.getElementById('game-opinion').value;
+
+      if(password !== confirm){ errorEl.textContent = 'Las contraseñas no coinciden.'; return false; }
+      if(!adult){ errorEl.textContent = 'Debes confirmar que eres mayor de 18 años.'; return false; }
+      if(!terms){ errorEl.textContent = 'Debes aceptar los términos y condiciones.'; return false; }
+      
+      // Mostrar los datos seleccionados (para demostración)
+      let message = 'Registro simulado exitoso.\n\n';
+      if (favoriteGame) {
+        const gameSelect = document.getElementById('favorite-game');
+        const gameName = gameSelect.options[gameSelect.selectedIndex].text;
+        message += `Juego favorito: ${gameName}\n`;
+      }
+      if (gameOpinion) {
+        message += `Tu opinión: ${gameOpinion}\n`;
+      }
+      message += '\nEn producción, estos datos se enviarían al servidor.';
+
+      alert(message);
+      e.target.reset();
+      document.getElementById('favorite-game').value = '';
+      document.getElementById('game-opinion').value = '';
+      document.getElementById('opinion-counter').textContent = '0/200 caracteres';
+      return false;
+    }
+
+    // Funcionalidad para la subida y ajuste de la foto
+    document.getElementById('photoUpload').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      if (!file.type.match('image.*')) {
+        alert('Por favor, selecciona solo archivos de imagen.');
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          // Crear canvas para redimensionar
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          
+          // Calcular nuevas dimensiones manteniendo la relación de aspecto
+          const maxWidth = 400;
+          let width = img.width;
+          let height = img.height;
+          
+          if (width > maxWidth) {
+            height = (height * maxWidth) / width;
+            width = maxWidth;
+          }
+          
+          // Establecer dimensiones del canvas
+          canvas.width = width;
+          canvas.height = height;
+          
+          // Dibujar imagen redimensionada
+          ctx.drawImage(img, 0, 0, width, height);
+          
+          // Mostrar vista previa
+          const preview = document.getElementById('photoPreview');
+          preview.innerHTML = '';
+          
+          const previewImg = document.createElement('img');
+          previewImg.src = canvas.toDataURL('image/jpeg');
+          preview.appendChild(previewImg);
+          
+          // Mostrar información de la imagen
+          const info = document.createElement('p');
+          info.textContent = `Tamaño ajustado: ${Math.round(width)}x${Math.round(height)}px`;
+          info.style.marginTop = '10px';
+          info.style.fontSize = '12px';
+          info.style.color = '#666';
+          preview.appendChild(info);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    
+    // Contador de caracteres para la opinión
+    document.getElementById('game-opinion').addEventListener('input', function() {
+      const text = this.value;
+      const counter = document.getElementById('opinion-counter');
+      counter.textContent = `${text.length}/200 caracteres`;
+      
+      if (text.length > 200) {
+        counter.style.color = '#b00020';
+      } else {
+        counter.style.color = '#666';
+      }
+    });
+  </script>         
+</body>
+</html>
